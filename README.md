@@ -1,60 +1,21 @@
-# AO Optimiser - TradingView Pine Script Strategy v0.8.0
+# AO Optimiser
 
-## 🎯 Project Overview
+[AO Optimiser](src/ao_optimiser.pine) is a Pine Script v6 strategy for exploring how signal filters and staged exits affect simulated trades in TradingView.
 
-AO Optimiser is a sophisticated TradingView Pine Script v6 **strategy** designed for **high-volume watchlist scanning** that analyzes external trading signals through advanced statistical analysis, risk management, and **profit-validated filtering**.
+**Testing Mode defaults to on.** It bypasses the strategy filters, so trades shown with this setting enabled cannot tell you how the filters performed.
 
-### ⚡ **v0.8.0 - DUAL MODE SYSTEM**
-- **Optimised Mode**: Auto-calculates TP/SL levels + validates profitability from historical data
-- **Custom Mode**: Manual control over filter thresholds with historical validation
-- **Smart Position Sizing**: Fixed 2% default (adjustable in Properties tab)
-- **Always-On Features**: Strict validation, continuous data collection, historical tracking
+## Inspect a sample run
 
-### 🔑 Current Features
+1. Open [the strategy source](src/ao_optimiser.pine), copy it into the TradingView Pine Editor, save it and add it to a chart.
+2. Under **Signal Source**, choose **Demo Connector**. This generates sample signals from price changes. The default threshold is 1%.
+3. Check the signal plots in the Data Window and simulated orders in Strategy Tester. **Enable Strategy Trades** controls order creation.
+4. Switch off **Testing Mode** and compare the same symbol, timeframe and date range. Check the minimum trade history, TP1 success threshold and average drawdown limit when interpreting filtered results.
 
-- **Dual Filter Modes**: Choose between auto-optimised or manual control
-- **Profitability Validation**: Only trades when historical simulation predicts profit
-- **External Signal Integration**: Connects to external indicators with standardized signal format
-- **Demo Signal Connector**: Auto-generates signals based on price movement thresholds
-- **Strategy-Based Execution**: Real trades with built-in backtesting and performance tracking
-- **Visual Labels**: Always-visible signal labels with filter and trade status
-- **Live Dashboard**: Mode-specific metrics showing validation status and expected performance
-- **Multi-TP System**: Partial exits at TP1 (50%), TP2 (remaining)
+## Inputs and exits
 
-## 🎮 **Dual Mode System**
+- **Manual** and **External Indicator** both read the numeric **Manual/External Signal** field. Selecting External Indicator does not connect another script’s plot.
+- The strategy declares a default order size of 10% of equity. Check the strategy properties before interpreting results.
+- Long and short entries each have three exit orders with a shared stop level. The first two default to 33% each, with the final order covering the remainder.
+- Alert settings include an enable switch and an hourly limit. Simulated orders and alerts do not establish that a broker executed a trade.
 
-### ⚡ **Optimised Mode** (Recommended for experienced users)
-**Fully automated - calculates everything from historical data:**
-- **TP1**: 90% confidence level (conservative target)
-- **TP2**: Average profit of TP1 winners OR 50th percentile fallback
-- **SL**: Historical average drawdown
-- **Profitability Check**: Simulates historical performance, only trades if profitable
-- **Success Rate**: Calculates expected win rate with optimised levels
-
-**Dashboard shows:**
-- Expected profit per trade (e.g., "+2.2%/trade")
-- Risk/Reward validation (SL < TP2)
-- Expected success rate percentage
-
-### 🎯 **Custom Mode** (Recommended for learning/testing)
-**Manual control with historical validation:**
-- **TP1 Success Rate**: Minimum required hit rate (default: 90%)
-- **TP1 Min Level**: Minimum profit threshold (default: 0.5%)
-- **Max Drawdown**: Maximum acceptable drawdown (default: 2.1%)
-- **Risk/Reward**: Automatic validation (SL < TP2)
-
-**Dashboard shows:**
-- TP1 success rate validation (PASS/FAIL)
-- TP1 level threshold check
-- Drawdown limit compliance
-
-## 🚀 Quick Start
-
-### Installation
-1. Download [`src/ao_optimiser.pine`](src/ao_optimiser.pine)
-2. Open TradingView → Pine Script Editor  
-3. Create new **Strategy** (not indicator)
-4. Copy and paste the code
-5. Save and add to chart
-
-### Optimised Mode Setup (Auto-Everything)
+The [changelog](CHANGELOG.md) describes Optimised and Custom modes. The linked script exposes individual inputs instead. Use the source for current settings. Historical results do not establish future profitability.
